@@ -1,0 +1,349 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Real-Time Slot &amp; Location Picker — Gaisha Graduate</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-black': '#000000',
+        'brand-white': '#FFFFFF',
+        'brand-maroon': '#B10101',
+        'accent': '#B10101',
+        'on-accent': '#FFFFFF',
+        'accent-hover': '#930000',
+        'accent-container': '#FFEDEA',
+        'on-accent-container': '#410000',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#ECFDF3',
+        'on-success-container': '#052E16',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#451A03',
+        'error': '#B10101',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#410000',
+        'light-primary': '#B10101',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#0A0A0A',
+        'light-on-secondary': '#FFFFFF',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#0A0A0A',
+        'light-surface-variant': '#F3F0EF',
+        'light-on-surface-variant': '#474646',
+        'light-outline': '#E5E2E1',
+        'light-outline-strong': '#0A0A0A',
+        'light-muted': '#5F5E5E',
+        'dark-primary': '#FF5541',
+        'dark-on-primary': '#410000',
+        'dark-secondary': '#FFFFFF',
+        'dark-on-secondary': '#0A0A0A',
+        'dark-surface': '#0A0A0A',
+        'dark-on-surface': '#FFFFFF',
+        'dark-surface-variant': '#1C1B1B',
+        'dark-on-surface-variant': '#C9C6C5',
+        'dark-outline': '#313030',
+        'dark-outline-strong': '#FFFFFF',
+        'dark-muted': '#929090',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section-sm': '32px',
+        'section-lg': '48px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Serif"', 'sans-serif'],
+        'headline': ['"Instrument Sans"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-lg': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Instrument+Serif:ital@0;1&amp;family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="min-h-[884px] max-w-md mx-auto flex flex-col bg-light-surface border-x border-light-outline" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Contextual Task-Flow Header -->
+    <header class="sticky top-0 z-20 bg-light-surface border-b border-light-outline px-page-margin h-14 flex items-center justify-between gap-gutter-md">
+      <a href="../ai-consultation/AIConsultation.html" aria-label="Kembali ke konsultasi AI" class="inline-flex items-center justify-center w-10 h-10 -ml-2 rounded-sm text-light-on-surface hover:bg-light-surface-variant focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-outline-strong transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+      </a>
+      <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Pilih Jadwal &amp; Lokasi</span>
+      <span class="w-8" aria-hidden="true"></span>
+    </header>
+
+    <!-- Booking Progress Stepper -->
+    <nav aria-label="Tahap pemesanan" class="bg-light-surface-variant border-b border-light-outline px-page-margin py-gutter-md">
+      <ol class="grid grid-cols-3 gap-gutter-sm items-center">
+        <li class="flex items-center gap-1.5 text-light-on-surface-variant">
+          <span class="material-symbols-outlined text-[16px] text-success" aria-hidden="true">check_circle</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">1. Paket</span>
+        </li>
+        <li class="flex items-center gap-1.5 text-light-on-surface" aria-current="step">
+          <span class="inline-flex items-center justify-center w-4 h-4 rounded-full bg-light-primary text-light-on-primary font-mono text-[10px]">2</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">2. Jadwal</span>
+        </li>
+        <li class="flex items-center gap-1.5 text-light-muted justify-end">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">3. Bayar</span>
+        </li>
+      </ol>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col gap-gutter-xl px-page-margin py-gutter-xl">
+
+      <!-- Selected Package Strip -->
+      <section aria-label="Paket terpilih" class="bg-light-surface-variant border border-light-outline rounded-md p-gutter-md flex items-center justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Photo &amp; Video Standard</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">90 Menit • 1 Fotografer + 1 Videografer</span>
+        </div>
+        <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums whitespace-nowrap">Rp 850.000</span>
+      </section>
+
+      <!-- Date Picker -->
+      <section aria-labelledby="date-heading" class="flex flex-col gap-gutter-md">
+        <div class="flex items-baseline justify-between gap-gutter-sm">
+          <h1 id="date-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Tanggal Wisuda</h1>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Desember 2026</span>
+        </div>
+
+        <div class="grid grid-cols-5 gap-gutter-sm" role="radiogroup" aria-label="Pilih tanggal sesi">
+          <button type="button" role="radio" aria-checked="false" data-date="Kam, 10 Des 2026" class="date-cell flex flex-col items-center justify-center min-h-[64px] p-2 rounded-sm border border-light-outline bg-light-surface hover:border-light-outline-strong transition-colors duration-state-change">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Kam</span>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">10</span>
+          </button>
+          <button type="button" role="radio" aria-checked="false" data-date="Jum, 11 Des 2026" class="date-cell flex flex-col items-center justify-center min-h-[64px] p-2 rounded-sm border border-light-outline bg-light-surface hover:border-light-outline-strong transition-colors duration-state-change">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Jum</span>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">11</span>
+          </button>
+          <button type="button" role="radio" aria-checked="true" data-date="Sab, 12 Des 2026" class="date-cell flex flex-col items-center justify-center min-h-[64px] p-2 rounded-sm border-2 border-light-outline-strong bg-light-secondary text-light-on-secondary transition-colors duration-state-change">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm opacity-80">Sab</span>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums">12</span>
+          </button>
+          <button type="button" role="radio" aria-checked="false" data-date="Min, 13 Des 2026" class="date-cell flex flex-col items-center justify-center min-h-[64px] p-2 rounded-sm border border-light-outline bg-light-surface hover:border-light-outline-strong transition-colors duration-state-change">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Min</span>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">13</span>
+          </button>
+          <button type="button" role="radio" aria-checked="false" data-date="Sen, 14 Des 2026" class="date-cell flex flex-col items-center justify-center min-h-[64px] p-2 rounded-sm border border-light-outline bg-light-surface hover:border-light-outline-strong transition-colors duration-state-change">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Sen</span>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">14</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Real-Time Time Slot Grid -->
+      <section aria-labelledby="slot-heading" class="flex flex-col gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <h2 id="slot-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Jam Tersedia Real-Time</h2>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-success">Live</span>
+          </div>
+          <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">
+            Sudah termasuk jeda mobilisasi 30 menit antar sesi.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-gutter-sm" role="radiogroup" aria-label="Pilih jam sesi wisuda">
+          <!-- Selected Slot -->
+          <button type="button" role="radio" aria-checked="true" data-time="07:30 – 09:00 WIB" class="slot-pill flex flex-col items-start justify-center min-h-[60px] px-3.5 py-2.5 rounded-sm border-2 border-light-outline-strong bg-light-secondary text-light-on-secondary transition-colors duration-state-change">
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums">07:30 – 09:00</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm opacity-80">Pagi • 2 kru siap</span>
+          </button>
+
+          <!-- Limited Slot -->
+          <button type="button" role="radio" aria-checked="false" data-time="09:30 – 11:00 WIB" class="slot-pill flex flex-col items-start justify-center min-h-[60px] px-3.5 py-2.5 rounded-sm border border-light-outline bg-light-surface hover:border-light-outline-strong text-light-on-surface transition-colors duration-state-change">
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums">09:30 – 11:00</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-warning">Sisa 1 tim kru</span>
+          </button>
+
+          <!-- Soft-Locked / Unavailable Slot -->
+          <button type="button" role="radio" aria-checked="false" aria-disabled="true" disabled class="flex flex-col items-start justify-center min-h-[60px] px-3.5 py-2.5 rounded-sm border border-light-outline bg-light-surface-variant text-light-muted cursor-not-allowed">
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums line-through">11:30 – 13:00</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Sedang dikunci</span>
+          </button>
+
+          <!-- Available Slot -->
+          <button type="button" role="radio" aria-checked="false" data-time="13:30 – 15:00 WIB" class="slot-pill flex flex-col items-start justify-center min-h-[60px] px-3.5 py-2.5 rounded-sm border border-light-outline bg-light-surface hover:border-light-outline-strong text-light-on-surface transition-colors duration-state-change">
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums">13:30 – 15:00</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Siang • 3 kru siap</span>
+          </button>
+
+          <!-- Available Slot -->
+          <button type="button" role="radio" aria-checked="false" data-time="15:30 – 17:00 WIB" class="slot-pill flex flex-col items-start justify-center min-h-[60px] px-3.5 py-2.5 rounded-sm border border-light-outline bg-light-surface hover:border-light-outline-strong text-light-on-surface transition-colors duration-state-change">
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums">15:30 – 17:00</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Sore • 2 kru siap</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Location & Meeting Point -->
+      <section aria-labelledby="location-heading" class="flex flex-col gap-gutter-md border-t border-light-outline pt-gutter-xl">
+        <h2 id="location-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Lokasi &amp; Titik Temu</h2>
+
+        <!-- Area Toggle -->
+        <div class="grid grid-cols-2 gap-gutter-sm" role="radiogroup" aria-label="Area lokasi sesi">
+          <button type="button" role="radio" aria-checked="true" data-area="internal" class="area-btn min-h-[48px] px-3 py-2 rounded-sm border-2 border-light-outline-strong bg-light-secondary text-light-on-secondary transition-colors duration-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Area Kampus</span>
+          </button>
+          <button type="button" role="radio" aria-checked="false" data-area="external" class="area-btn min-h-[48px] px-3 py-2 rounded-sm border border-light-outline bg-light-surface hover:border-light-outline-strong text-light-on-surface transition-colors duration-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Luar Kampus</span>
+          </button>
+        </div>
+
+        <!-- External Location Warning (FR-08) -->
+        <div id="external-location-alert" class="hidden bg-warning-container border border-warning rounded-sm p-gutter-md flex items-start gap-gutter-sm" role="status">
+          <span class="material-symbols-outlined text-[18px] text-on-warning-container shrink-0 mt-0.5" aria-hidden="true">directions_car</span>
+          <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-warning-container text-pretty">
+            Penanda <strong>EXTERNAL_LOCATION</strong> aktif. Penyesuaian biaya transportasi area Yogyakarta akan dikonfirmasi oleh Admin.
+          </p>
+        </div>
+
+        <!-- COMPONENT: input-field-text -->
+        <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Kampus &amp; Titik Temu Spesifik</span>
+          <input type="text" value="UGM — Tangga Depan Balairung" placeholder="Contoh: Tangga Depan Balairung UGM" aria-describedby="meeting-point-hint" class="w-full min-h-[48px] px-3.5 py-2.5 rounded-sm bg-light-surface border border-light-outline text-body-md text-light-on-surface placeholder:text-light-muted focus:border-light-outline-strong focus:ring-0 focus:outline-none">
+          <span id="meeting-point-hint" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Fotografer akan hadir 15–30 menit lebih awal di titik ini.</span>
+        </label>
+
+        <!-- COMPONENT: input-field-text -->
+        <label data-component-id="input-field-text-wa" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Nomor WhatsApp Aktif</span>
+          <input type="tel" inputmode="numeric" value="081227458910" placeholder="0812xxxxxxxx" aria-describedby="wa-hint" class="w-full min-h-[48px] px-3.5 py-2.5 rounded-sm bg-light-surface border border-light-outline text-body-md text-light-on-surface placeholder:text-light-muted focus:border-light-outline-strong focus:ring-0 focus:outline-none">
+          <span id="wa-hint" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Dicantumkan di undangan Google Calendar untuk koordinasi hari-H.</span>
+        </label>
+      </section>
+
+    </main>
+
+    <!-- Bottom Summary & Soft-Lock CTA -->
+    <footer class="mt-auto bg-light-surface border-t border-light-outline p-gutter-lg flex flex-col gap-gutter-sm">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <span id="summary-datetime" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Sab, 12 Des 2026 • 07:30 – 09:00 WIB</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">Soft-lock 15 mnt</span>
+      </div>
+      <!-- COMPONENT: button-primary -->
+      <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-2 min-h-[48px] w-full px-6 py-3 rounded-sm bg-light-primary text-light-on-primary hover:bg-accent-hover active:scale-[0.99] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-outline-strong transition-colors duration-state-change ease-state-change">
+        <span data-design-text-token="label-lg" class="text-label-lg">Kunci Jadwal &amp; Bayar</span>
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">lock</span>
+      </button>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      let selectedDate = 'Sab, 12 Des 2026';
+      let selectedTime = '07:30 – 09:00 WIB';
+      const summaryEl = document.getElementById('summary-datetime');
+
+      function updateSummary() {
+        summaryEl.textContent = selectedDate + ' • ' + selectedTime;
+      }
+
+      document.querySelectorAll('.date-cell').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.date-cell').forEach(function (other) {
+            other.setAttribute('aria-checked', 'false');
+            other.className = 'date-cell flex flex-col items-center justify-center min-h-[64px] p-2 rounded-sm border border-light-outline bg-light-surface hover:border-light-outline-strong transition-colors duration-state-change';
+            other.querySelector('span:first-child').className = 'font-label text-label-sm text-light-on-surface-variant';
+          });
+          btn.setAttribute('aria-checked', 'true');
+          btn.className = 'date-cell flex flex-col items-center justify-center min-h-[64px] p-2 rounded-sm border-2 border-light-outline-strong bg-light-secondary text-light-on-secondary transition-colors duration-state-change';
+          btn.querySelector('span:first-child').className = 'font-label text-label-sm opacity-80';
+          selectedDate = btn.getAttribute('data-date');
+          updateSummary();
+        });
+      });
+
+      document.querySelectorAll('.slot-pill').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.slot-pill').forEach(function (other) {
+            other.setAttribute('aria-checked', 'false');
+            other.className = 'slot-pill flex flex-col items-start justify-center min-h-[60px] px-3.5 py-2.5 rounded-sm border border-light-outline bg-light-surface hover:border-light-outline-strong text-light-on-surface transition-colors duration-state-change';
+          });
+          btn.setAttribute('aria-checked', 'true');
+          btn.className = 'slot-pill flex flex-col items-start justify-center min-h-[60px] px-3.5 py-2.5 rounded-sm border-2 border-light-outline-strong bg-light-secondary text-light-on-secondary transition-colors duration-state-change';
+          selectedTime = btn.getAttribute('data-time');
+          updateSummary();
+        });
+      });
+
+      const extAlert = document.getElementById('external-location-alert');
+      document.querySelectorAll('.area-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.area-btn').forEach(function (other) {
+            other.setAttribute('aria-checked', 'false');
+            other.className = 'area-btn min-h-[48px] px-3 py-2 rounded-sm border border-light-outline bg-light-surface hover:border-light-outline-strong text-light-on-surface transition-colors duration-state-change';
+          });
+          btn.setAttribute('aria-checked', 'true');
+          btn.className = 'area-btn min-h-[48px] px-3 py-2 rounded-sm border-2 border-light-outline-strong bg-light-secondary text-light-on-secondary transition-colors duration-state-change';
+          if (btn.getAttribute('data-area') === 'external') {
+            extAlert.classList.remove('hidden');
+          } else {
+            extAlert.classList.add('hidden');
+          }
+        });
+      });
+    })();
+  </script>
+
+
+
+</body></html>

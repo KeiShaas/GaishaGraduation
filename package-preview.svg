@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 320" width="800" height="320">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1C1B1B"/>
+      <stop offset="60%" stop-color="#0A0A0A"/>
+      <stop offset="100%" stop-color="#410000"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="320" fill="url(#bg)"/>
+  <g opacity="0.16" stroke="#FFFFFF" stroke-width="1">
+    <line x1="120" y1="0" x2="120" y2="320"/>
+    <line x1="280" y1="0" x2="280" y2="320"/>
+    <line x1="520" y1="0" x2="520" y2="320"/>
+    <line x1="680" y1="0" x2="680" y2="320"/>
+  </g>
+  <rect x="44" y="40" width="128" height="26" rx="2" fill="#B10101"/>
+  <text x="108" y="57" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="11" font-weight="600" letter-spacing="1.5">GAISHA GRADUATE</text>
+  <text x="44" y="150" fill="#FFFFFF" font-family="Georgia, serif" font-size="38">Editorial Graduation</text>
+  <text x="44" y="192" fill="#E5E2E1" font-family="sans-serif" font-size="16">Balairung UGM &amp; Kampus Yogyakarta • Sesi Pagi / Siang / Sore</text>
+  <rect x="44" y="232" width="210" height="34" rx="4" fill="#FFFFFF" fill-opacity="0.1" stroke="#FFFFFF" stroke-opacity="0.25"/>
+  <text x="149" y="254" text-anchor="middle" fill="#FFFFFF" font-family="monospace" font-size="13">PHOTO + CINEMATIC VIDEO</text>
+</svg>

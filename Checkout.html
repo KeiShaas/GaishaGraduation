@@ -1,0 +1,341 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout &amp; Bank Jago Live Verification — Gaisha Graduate</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-black': '#000000',
+        'brand-white': '#FFFFFF',
+        'brand-maroon': '#B10101',
+        'accent': '#B10101',
+        'on-accent': '#FFFFFF',
+        'accent-hover': '#930000',
+        'accent-container': '#FFEDEA',
+        'on-accent-container': '#410000',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#ECFDF3',
+        'on-success-container': '#052E16',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#451A03',
+        'error': '#B10101',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#410000',
+        'light-primary': '#B10101',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#0A0A0A',
+        'light-on-secondary': '#FFFFFF',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#0A0A0A',
+        'light-surface-variant': '#F3F0EF',
+        'light-on-surface-variant': '#474646',
+        'light-outline': '#E5E2E1',
+        'light-outline-strong': '#0A0A0A',
+        'light-muted': '#5F5E5E',
+        'dark-primary': '#FF5541',
+        'dark-on-primary': '#410000',
+        'dark-secondary': '#FFFFFF',
+        'dark-on-secondary': '#0A0A0A',
+        'dark-surface': '#0A0A0A',
+        'dark-on-surface': '#FFFFFF',
+        'dark-surface-variant': '#1C1B1B',
+        'dark-on-surface-variant': '#C9C6C5',
+        'dark-outline': '#313030',
+        'dark-outline-strong': '#FFFFFF',
+        'dark-muted': '#929090',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section-sm': '32px',
+        'section-lg': '48px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Serif"', 'sans-serif'],
+        'headline': ['"Instrument Sans"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-lg': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Instrument+Serif:ital@0;1&amp;family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="min-h-[884px] max-w-md mx-auto flex flex-col bg-light-surface border-x border-light-outline" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Contextual Task-Flow Header -->
+    <header class="sticky top-0 z-20 bg-light-surface border-b border-light-outline px-page-margin h-14 flex items-center justify-between gap-gutter-md">
+      <a href="../slot-picker/SlotPicker.html" aria-label="Kembali ke pilih jadwal" class="inline-flex items-center justify-center w-10 h-10 -ml-2 rounded-sm text-light-on-surface hover:bg-light-surface-variant focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-outline-strong transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+      </a>
+      <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Pembayaran Bank Jago</span>
+      <span class="w-8" aria-hidden="true"></span>
+    </header>
+
+    <!-- Booking Progress Stepper -->
+    <nav aria-label="Tahap pemesanan" class="bg-light-surface-variant border-b border-light-outline px-page-margin py-gutter-md">
+      <ol class="grid grid-cols-3 gap-gutter-sm items-center">
+        <li class="flex items-center gap-1.5 text-light-on-surface-variant">
+          <span class="material-symbols-outlined text-[16px] text-success" aria-hidden="true">check_circle</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">1. Paket</span>
+        </li>
+        <li class="flex items-center gap-1.5 text-light-on-surface-variant">
+          <span class="material-symbols-outlined text-[16px] text-success" aria-hidden="true">check_circle</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">2. Jadwal</span>
+        </li>
+        <li class="flex items-center gap-1.5 text-light-on-surface justify-end" aria-current="step">
+          <span class="inline-flex items-center justify-center w-4 h-4 rounded-full bg-light-primary text-light-on-primary font-mono text-[10px]">3</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">3. Bayar</span>
+        </li>
+      </ol>
+    </nav>
+
+    <!-- Soft-Lock Countdown Banner -->
+    <div class="bg-accent-container border-b border-accent px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md" role="timer" aria-live="off">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="material-symbols-outlined text-[18px] text-on-accent-container" aria-hidden="true">timer</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-accent-container">Slot Balairung UGM dikunci untuk Anda</span>
+      </div>
+      <span id="soft-lock-timer" data-design-text-token="mono-md" class="font-mono text-mono-md text-on-accent-container tabular-nums">14:59</span>
+    </div>
+
+    <!-- Main Checkout Content -->
+    <main class="flex-1 flex flex-col gap-gutter-xl px-page-margin py-gutter-xl">
+
+      <!-- Payment Scheme Selector -->
+      <section aria-labelledby="scheme-heading" class="flex flex-col gap-gutter-md">
+        <h1 id="scheme-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Pilih Skema Pembayaran</h1>
+
+        <div class="flex flex-col gap-gutter-sm" role="radiogroup" aria-label="Skema pembayaran">
+          <!-- DP 50% -->
+          <button type="button" role="radio" aria-checked="true" data-scheme="dp" data-amount="425318" class="scheme-card w-full text-left bg-light-surface border-2 border-light-outline-strong rounded-md p-gutter-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-outline-strong transition-colors duration-state-change">
+            <div class="flex items-center justify-between gap-gutter-md mb-1">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Bayar DP 50% Sekarang</span>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary tabular-nums">Rp 425.000</span>
+            </div>
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">
+              Pelunasan sisa 50% maksimal pada hari-H (12 Des 2026).
+            </p>
+          </button>
+
+          <!-- Lunas 100% -->
+          <button type="button" role="radio" aria-checked="false" data-scheme="full" data-amount="850318" class="scheme-card w-full text-left bg-light-surface border border-light-outline hover:border-light-outline-strong rounded-md p-gutter-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-outline-strong transition-colors duration-state-change">
+            <div class="flex items-center justify-between gap-gutter-md mb-1">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Bayar Lunas 100%</span>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">Rp 850.000</span>
+            </div>
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">
+              Langsung berstatus FULLY_PAID tanpa tagihan hari-H.
+            </p>
+          </button>
+        </div>
+      </section>
+
+      <!-- Bank Jago Transfer Box -->
+      <section aria-labelledby="transfer-heading" class="bg-light-surface-variant border border-light-outline-strong rounded-md p-gutter-lg flex flex-col gap-gutter-lg">
+        <header class="flex items-center justify-between gap-gutter-md border-b border-light-outline pb-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 id="transfer-heading" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Transfer Bank Jago</h2>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">a.n. Gaisha Graduation</span>
+          </div>
+          <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container border border-warning">
+            <span class="material-symbols-outlined text-[14px]" aria-hidden="true">schedule</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider">PENDING</span>
+          </span>
+        </header>
+
+        <!-- Account Number Row -->
+        <div class="flex items-center justify-between gap-gutter-md bg-light-surface border border-light-outline rounded-sm px-3.5 py-3">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Nomor Rekening Tujuan</span>
+            <span id="rekening-number" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">1089 4421 8890</span>
+          </div>
+          <button id="copy-rekening-btn" type="button" aria-label="Salin nomor rekening Bank Jago 108944218890" class="min-h-[40px] px-3 py-1.5 rounded-sm border border-light-outline hover:border-light-outline-strong bg-light-surface text-light-on-surface transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-outline-strong">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Salin</span>
+          </button>
+        </div>
+
+        <!-- Exact Amount + 3-Digit Unique Code -->
+        <div class="flex flex-col gap-gutter-sm bg-light-surface border border-light-outline rounded-sm p-gutter-lg">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Nominal Transfer Persis (Termasuk Kode Unik 318)</span>
+          <div class="flex items-baseline justify-between gap-gutter-md">
+            <span id="exact-amount" data-design-text-token="mono-lg" class="font-mono text-mono-lg text-light-on-surface tabular-nums">Rp 425.318</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">Wajib persis</span>
+          </div>
+          <!-- COMPONENT: button-secondary -->
+          <button id="copy-amount-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" aria-label="Salin nominal transfer Rp 425.318" class="inline-flex items-center justify-center gap-2 min-h-[48px] w-full px-5 py-3 rounded-sm bg-light-secondary text-light-on-secondary hover:bg-light-on-surface-variant focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-outline-strong transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">content_copy</span>
+            <span id="copy-amount-label" data-design-text-token="label-lg" class="text-label-lg">Salin Nominal Persis</span>
+          </button>
+        </div>
+
+        <!-- Live Webhook Polling Status -->
+        <div class="flex items-center gap-gutter-sm bg-light-surface border border-light-outline rounded-sm px-3.5 py-3" role="status" aria-live="polite">
+          <span class="w-2.5 h-2.5 rounded-full bg-warning shrink-0 animate-pulse" aria-hidden="true"></span>
+          <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface text-pretty">
+            Memantau mutasi Bank Jago otomatis. Status terkonfirmasi dalam &lt; 60 detik setelah transfer.
+          </p>
+        </div>
+      </section>
+
+      <!-- Fallback Manual Confirmation (FR-11 / Edge Case) -->
+      <section aria-label="Konfirmasi manual jika verifikasi tertunda" class="flex flex-col gap-gutter-sm border-t border-light-outline pt-gutter-lg">
+        <button id="toggle-fallback-btn" type="button" aria-expanded="false" aria-controls="fallback-panel" class="inline-flex items-center justify-between w-full min-h-[48px] px-4 py-3 rounded-sm border border-light-outline bg-light-surface hover:border-light-outline-strong text-light-on-surface transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-outline-strong">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Sudah Transfer? Konfirmasi Manual</span>
+          <span id="fallback-chevron" class="material-symbols-outlined text-[20px]" aria-hidden="true">expand_more</span>
+        </button>
+
+        <div id="fallback-panel" class="hidden bg-light-surface-variant border border-light-outline rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+            Jika status belum berubah setelah 2 menit atau nominal terlanjur tanpa kode unik, unggah bukti transfer agar masuk antrean prioritas Admin.
+          </p>
+          <label class="flex flex-col gap-1.5">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Unggah Bukti Transfer (JPG/PNG)</span>
+            <input type="file" accept="image/*" class="block w-full text-label-sm text-light-on-surface file:mr-3 file:py-2 file:px-4 file:rounded-sm file:border file:border-light-outline-strong file:bg-light-surface file:text-light-on-surface file:font-label file:text-label-sm">
+          </label>
+          <button type="button" class="inline-flex items-center justify-center min-h-[48px] w-full px-5 py-3 rounded-sm bg-light-primary text-light-on-primary hover:bg-accent-hover transition-colors duration-state-change">
+            <span data-design-text-token="label-lg" class="text-label-lg">Kirim Bukti ke Admin</span>
+          </button>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer Booking Reference -->
+    <footer class="mt-auto bg-light-surface-variant border-t border-light-outline px-page-margin py-gutter-md flex items-center justify-between gap-gutter-sm">
+      <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">GG-202612-001</span>
+      <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Sab, 12 Des • 07:30 WIB</span>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      let secondsLeft = 14 * 60 + 59;
+      const timerEl = document.getElementById('soft-lock-timer');
+
+      setInterval(function () {
+        if (secondsLeft <= 0) return;
+        secondsLeft -= 1;
+        const m = String(Math.floor(secondsLeft / 60)).padStart(2, '0');
+        const s = String(secondsLeft % 60).padStart(2, '0');
+        timerEl.textContent = m + ':' + s;
+      }, 1000);
+
+      let currentAmount = 425318;
+      const exactAmountEl = document.getElementById('exact-amount');
+      const copyAmountBtn = document.getElementById('copy-amount-btn');
+      const copyAmountLabel = document.getElementById('copy-amount-label');
+
+      function formatRupiah(amount) {
+        return 'Rp ' + amount.toLocaleString('id-ID');
+      }
+
+      document.querySelectorAll('.scheme-card').forEach(function (card) {
+        card.addEventListener('click', function () {
+          document.querySelectorAll('.scheme-card').forEach(function (other) {
+            other.setAttribute('aria-checked', 'false');
+            other.className = 'scheme-card w-full text-left bg-light-surface border border-light-outline hover:border-light-outline-strong rounded-md p-gutter-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-outline-strong transition-colors duration-state-change';
+          });
+          card.setAttribute('aria-checked', 'true');
+          card.className = 'scheme-card w-full text-left bg-light-surface border-2 border-light-outline-strong rounded-md p-gutter-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-outline-strong transition-colors duration-state-change';
+          currentAmount = parseInt(card.getAttribute('data-amount'), 10);
+          const formatted = formatRupiah(currentAmount);
+          exactAmountEl.textContent = formatted;
+          copyAmountBtn.setAttribute('aria-label', 'Salin nominal transfer ' + formatted);
+        });
+      });
+
+      copyAmountBtn.addEventListener('click', function () {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(String(currentAmount)).catch(function () {});
+        }
+        copyAmountLabel.textContent = 'Tersalin';
+        setTimeout(function () {
+          copyAmountLabel.textContent = 'Salin Nominal Persis';
+        }, 2000);
+      });
+
+      const copyRekBtn = document.getElementById('copy-rekening-btn');
+      copyRekBtn.addEventListener('click', function () {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText('108944218890').catch(function () {});
+        }
+        const label = copyRekBtn.querySelector('span');
+        label.textContent = 'Tersalin';
+        setTimeout(function () {
+          label.textContent = 'Salin';
+        }, 2000);
+      });
+
+      const toggleFallbackBtn = document.getElementById('toggle-fallback-btn');
+      const fallbackPanel = document.getElementById('fallback-panel');
+      const fallbackChevron = document.getElementById('fallback-chevron');
+      toggleFallbackBtn.addEventListener('click', function () {
+        const isExpanded = toggleFallbackBtn.getAttribute('aria-expanded') === 'true';
+        toggleFallbackBtn.setAttribute('aria-expanded', String(!isExpanded));
+        fallbackPanel.classList.toggle('hidden');
+        fallbackChevron.textContent = isExpanded ? 'expand_more' : 'expand_less';
+      });
+    })();
+  </script>
+
+
+
+</body></html>
