@@ -1,0 +1,335 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Consultation &amp; Package Recommender — Gaisha Graduate</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-black': '#000000',
+        'brand-white': '#FFFFFF',
+        'brand-maroon': '#B10101',
+        'accent': '#B10101',
+        'on-accent': '#FFFFFF',
+        'accent-hover': '#930000',
+        'accent-container': '#FFEDEA',
+        'on-accent-container': '#410000',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#ECFDF3',
+        'on-success-container': '#052E16',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#451A03',
+        'error': '#B10101',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#410000',
+        'light-primary': '#B10101',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#0A0A0A',
+        'light-on-secondary': '#FFFFFF',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#0A0A0A',
+        'light-surface-variant': '#F3F0EF',
+        'light-on-surface-variant': '#474646',
+        'light-outline': '#E5E2E1',
+        'light-outline-strong': '#0A0A0A',
+        'light-muted': '#5F5E5E',
+        'dark-primary': '#FF5541',
+        'dark-on-primary': '#410000',
+        'dark-secondary': '#FFFFFF',
+        'dark-on-secondary': '#0A0A0A',
+        'dark-surface': '#0A0A0A',
+        'dark-on-surface': '#FFFFFF',
+        'dark-surface-variant': '#1C1B1B',
+        'dark-on-surface-variant': '#C9C6C5',
+        'dark-outline': '#313030',
+        'dark-outline-strong': '#FFFFFF',
+        'dark-muted': '#929090',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section-sm': '32px',
+        'section-lg': '48px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Serif"', 'sans-serif'],
+        'headline': ['"Instrument Sans"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-lg': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Instrument+Serif:ital@0;1&amp;family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="min-h-[884px] max-w-md mx-auto flex flex-col bg-light-surface border-x border-light-outline" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top App Header -->
+    <header class="sticky top-0 z-20 bg-light-surface border-b border-light-outline px-page-margin h-14 flex items-center justify-between gap-4">
+      <a href="#top" class="flex items-baseline gap-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-outline-strong">
+        <span data-design-text-token="headline-md" class="font-display text-headline-md text-light-on-surface">Gaisha</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-widest text-light-primary">Graduate</span>
+      </a>
+      <a href="#cek-booking" class="inline-flex items-center justify-center min-h-[40px] px-3 py-1.5 rounded-sm border border-light-outline hover:border-light-outline-strong text-light-on-surface transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-outline-strong">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Cek Booking</span>
+      </a>
+    </header>
+
+    <!-- Main Consultation Stream -->
+    <main id="top" class="flex-1 flex flex-col gap-gutter-xl px-page-margin py-gutter-xl">
+
+      <!-- Editorial Intro -->
+      <section aria-labelledby="hero-title" class="flex flex-col gap-gutter-sm border-b border-light-outline pb-gutter-lg">
+        <h1 id="hero-title" data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-light-on-surface text-balance">Konsultasi Paket Wisuda dalam 2 Menit</h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+          Sebutkan kampus, jumlah pendamping, dan kebutuhan foto atau video untuk mendapat rekomendasi resmi Gaisha.
+        </p>
+      </section>
+
+      <!-- Conversation Thread -->
+      <section aria-label="Percakapan Konsultasi AI" id="chat-stream" class="flex flex-col gap-gutter-lg">
+
+        <!-- AI Greeting -->
+        <div class="flex flex-col gap-gutter-xs max-w-[90%]">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Asisten Paket Gaisha</span>
+          <div class="bg-light-surface-variant border border-light-outline rounded-md p-gutter-lg">
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface text-pretty">
+              Halo! Wisuda di kampus mana dan tanggal berapa? Beri tahu juga apakah Anda butuh sesi foto saja atau sekaligus video cinematic.
+            </p>
+          </div>
+        </div>
+
+        <!-- User Message -->
+        <div class="flex flex-col items-end gap-gutter-xs self-end max-w-[85%]">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Anda</span>
+          <div class="bg-light-secondary text-light-on-secondary rounded-md p-gutter-lg">
+            <p data-design-text-token="body-md" class="font-body text-body-md text-pretty">
+              Wisuda UGM di Balairung sesi pagi, sama pasangan dan keluarga. Mau foto + video cinematic.
+            </p>
+          </div>
+        </div>
+
+        <!-- AI Recommendation Card -->
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Rekomendasi Resmi Pricelist</span>
+            <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container border border-success">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Paling Sesuai</span>
+            </span>
+          </div>
+
+          <!-- COMPONENT: card-action -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="w-full bg-light-surface border border-light-outline-strong rounded-md overflow-hidden">
+            <!-- Editorial Preview Photo (sharp 0px radius per DESIGN.md) -->
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAfmnKdp2cUKOhdS0x27K2DA3sR4NHoweuGlaJvCkZyWdoPkVyVMuk4p1eyOKCsTThf8JXSpw3YDXd5nCiXbXjHLVdfIvajriig3UxljMEAW8g3rkRkeILOB6UhnP-BBPKoM6wX7LhARCoS-PSqW0zCxHTw30hypkOTFbJyQyTdNMM_kmuICqeDv-Z6ORB4m9IdogNiPY13ffM3ZwSYFmAsjKx6GpSGlSwJdryo0IOoFafQEN5_8HfdjjohODF9SFwRcw" alt="Potret wisudawan di depan pilar bangunan kampus Yogyakarta pada pagi hari" class="w-full h-40 object-cover rounded-none border-b border-light-outline">
+
+            <div class="p-gutter-lg flex flex-col gap-gutter-lg">
+              <header class="flex items-start justify-between gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Photo &amp; Video Standard</h2>
+                  <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">90 Menit • 40 Foto Edit • Video 60d</p>
+                </div>
+                <span id="total-price-display" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums whitespace-nowrap">Rp 850.000</span>
+              </header>
+
+              <!-- Crew & Specs -->
+              <div class="grid grid-cols-2 gap-gutter-sm bg-light-surface-variant border border-light-outline rounded-sm p-gutter-md">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-[18px] text-light-on-surface" aria-hidden="true">photo_camera</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">1 Fotografer</span>
+                </div>
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-[18px] text-light-on-surface" aria-hidden="true">videocam</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">1 Videografer</span>
+                </div>
+                <div class="flex items-center gap-gutter-sm col-span-2">
+                  <span class="material-symbols-outlined text-[18px] text-light-on-surface" aria-hidden="true">location_on</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Area Balairung UGM (Tanpa Biaya Transport)</span>
+                </div>
+              </div>
+
+              <!-- Optional Add-ons -->
+              <div class="flex flex-col gap-gutter-sm">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Tambah Add-on (Opsional)</span>
+                <div class="flex flex-col gap-gutter-sm">
+                  <label class="flex items-center justify-between gap-gutter-sm min-h-[48px] px-3 py-2 rounded-sm border border-light-outline hover:border-light-outline-strong cursor-pointer transition-colors duration-state-change">
+                    <span class="flex items-center gap-gutter-sm">
+                      <input type="checkbox" class="addon-toggle w-4 h-4 rounded-sm border-light-outline-strong text-light-primary focus:ring-light-outline-strong" data-price="150000">
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Tambah Durasi +30 Menit</span>
+                    </span>
+                    <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">+Rp 150.000</span>
+                  </label>
+                  <label class="flex items-center justify-between gap-gutter-sm min-h-[48px] px-3 py-2 rounded-sm border border-light-outline hover:border-light-outline-strong cursor-pointer transition-colors duration-state-change">
+                    <span class="flex items-center gap-gutter-sm">
+                      <input type="checkbox" class="addon-toggle w-4 h-4 rounded-sm border-light-outline-strong text-light-primary focus:ring-light-outline-strong" data-price="75000">
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Tambah +10 Foto Edit</span>
+                    </span>
+                    <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">+Rp 75.000</span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Mandatory Terms Notice (FR-04) -->
+              <div class="bg-accent-container border border-accent rounded-sm p-gutter-md flex items-start gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px] text-on-accent-container shrink-0 mt-0.5" aria-hidden="true">info</span>
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-accent-container text-pretty">
+                  DP 50% (<span id="dp-price-display" class="font-mono tabular-nums font-semibold">Rp 425.000</span>) bersifat non-refundable. Pelunasan maks hari-H, reschedule maks H-3.
+                </p>
+              </div>
+
+              <!-- Primary Action -->
+              <footer class="pt-gutter-sm border-t border-light-outline">
+                <!-- COMPONENT: button-primary -->
+                <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-2 min-h-[48px] w-full px-6 py-3 rounded-sm bg-light-primary text-light-on-primary hover:bg-accent-hover active:scale-[0.99] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-outline-strong transition-colors duration-state-change ease-state-change">
+                  <span data-design-text-token="label-lg" class="text-label-lg">Lanjut Booking Paket Ini</span>
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+                </button>
+              </footer>
+            </div>
+          </article>
+        </div>
+
+        <!-- Quick-Reply Chips -->
+        <div class="flex flex-wrap gap-gutter-sm" role="group" aria-label="Pertanyaan lanjutan cepat">
+          <button type="button" class="quick-chip min-h-[40px] px-3.5 py-2 rounded-full bg-light-surface border border-light-outline hover:border-light-outline-strong text-light-on-surface transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-outline-strong">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Bandingkan Photo Only</span>
+          </button>
+          <button type="button" class="quick-chip min-h-[40px] px-3.5 py-2 rounded-full bg-light-surface border border-light-outline hover:border-light-outline-strong text-light-on-surface transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-outline-strong">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Jika lokasi luar kampus?</span>
+          </button>
+        </div>
+
+      </section>
+    </main>
+
+    <!-- Sticky Bottom Chat Input Bar -->
+    <footer class="sticky bottom-0 z-20 bg-light-surface border-t border-light-outline p-gutter-md">
+      <form id="chat-form" class="flex items-center gap-gutter-sm">
+        <label for="chat-input" class="sr-only">Tulis pertanyaan paket wisuda</label>
+        <input id="chat-input" type="text" placeholder="Tanya durasi, spot foto, atau add-on..." class="flex-1 min-h-[48px] px-3.5 py-2.5 rounded-sm bg-light-surface-variant border border-light-outline text-body-md text-light-on-surface placeholder:text-light-muted focus:bg-light-surface focus:border-light-outline-strong focus:ring-0 focus:outline-none">
+        <!-- COMPONENT: button-icon -->
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="submit" aria-label="Kirim pesan konsultasi" class="inline-flex items-center justify-center w-12 h-12 shrink-0 rounded-sm bg-light-secondary text-light-on-secondary hover:bg-light-on-surface-variant focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-outline-strong transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">send</span>
+        </button>
+      </form>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const basePrice = 850000;
+      const totalDisplay = document.getElementById('total-price-display');
+      const dpDisplay = document.getElementById('dp-price-display');
+      const toggles = document.querySelectorAll('.addon-toggle');
+
+      function formatRupiah(amount) {
+        return 'Rp ' + amount.toLocaleString('id-ID');
+      }
+
+      function updatePrices() {
+        let total = basePrice;
+        toggles.forEach(function (checkbox) {
+          if (checkbox.checked) {
+            total += parseInt(checkbox.getAttribute('data-price'), 10);
+          }
+        });
+        totalDisplay.textContent = formatRupiah(total);
+        dpDisplay.textContent = formatRupiah(Math.round(total * 0.5));
+      }
+
+      toggles.forEach(function (checkbox) {
+        checkbox.addEventListener('change', updatePrices);
+      });
+
+      const chatForm = document.getElementById('chat-form');
+      const chatInput = document.getElementById('chat-input');
+      const chatStream = document.getElementById('chat-stream');
+
+      function appendUserBubble(text) {
+        const wrapper = document.createElement('div');
+        wrapper.className = 'flex flex-col items-end gap-gutter-xs self-end max-w-[85%]';
+        wrapper.innerHTML =
+          '<span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Anda</span>' +
+          '<div class="bg-light-secondary text-light-on-secondary rounded-md p-gutter-lg">' +
+          '<p data-design-text-token="body-md" class="font-body text-body-md text-pretty"></p></div>';
+        wrapper.querySelector('p').textContent = text;
+        chatStream.appendChild(wrapper);
+        wrapper.scrollIntoView({ behavior: 'smooth', block: 'end' });
+      }
+
+      chatForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const val = chatInput.value.trim();
+        if (!val) return;
+        appendUserBubble(val);
+        chatInput.value = '';
+      });
+
+      document.querySelectorAll('.quick-chip').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          appendUserBubble(chip.textContent.trim());
+        });
+      });
+    })();
+  </script>
+
+
+
+</body></html>
